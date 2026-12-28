@@ -194,7 +194,7 @@ return errorSignUp(_that.apiErrorModel);case _:
 
 class SignUpInitial implements SignUpState {
   const SignUpInitial();
-  
+
 
 
 
@@ -226,7 +226,7 @@ String toString() {
 
 class SignUpLoading implements SignUpState {
   const SignUpLoading();
-  
+
 
 
 
@@ -258,7 +258,7 @@ String toString() {
 
 class SignUpSuccess implements SignUpState {
   const SignUpSuccess(this.response);
-  
+
 
  final  SignUpResponse response;
 
@@ -324,7 +324,7 @@ as SignUpResponse,
 
 class SignUpError implements SignUpState {
   const SignUpError(this.apiErrorModel);
-  
+
 
  final  ApiErrorModel apiErrorModel;
 

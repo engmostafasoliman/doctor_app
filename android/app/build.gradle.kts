@@ -44,7 +44,7 @@ android {
             dimension = "default"
             applicationIdSuffix = ""
             resValue("string", "app_name", "Al Doc Production")
-            
+
         }
     }
     buildTypes {

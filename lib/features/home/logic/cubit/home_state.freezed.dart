@@ -206,7 +206,7 @@ return doctorsError(_that.apiErrorModel);case _:
 
 class _Initial implements HomeState {
   const _Initial();
-  
+
 
 
 
@@ -238,7 +238,7 @@ String toString() {
 
 class SpecializationLoading implements HomeState {
   const SpecializationLoading();
-  
+
 
 
 
@@ -270,7 +270,7 @@ String toString() {
 
 class SpecializationLoaded implements HomeState {
   const SpecializationLoaded(final  List<SpecializationData?>? specializationResponse): _specializationResponse = specializationResponse;
-  
+
 
  final  List<SpecializationData?>? _specializationResponse;
  List<SpecializationData?>? get specializationResponse {
@@ -344,7 +344,7 @@ as List<SpecializationData?>?,
 
 class SpecializationError implements HomeState {
   const SpecializationError(this.apiErrorModel);
-  
+
 
  final  ApiErrorModel apiErrorModel;
 
@@ -410,7 +410,7 @@ as ApiErrorModel,
 
 class DoctorsLoaded implements HomeState {
   const DoctorsLoaded(final  List<Doctors>? doctorsResponse): _doctorsResponse = doctorsResponse;
-  
+
 
  final  List<Doctors>? _doctorsResponse;
  List<Doctors>? get doctorsResponse {
@@ -484,7 +484,7 @@ as List<Doctors>?,
 
 class DoctorsError implements HomeState {
   const DoctorsError(this.apiErrorModel);
-  
+
 
  final  ApiErrorModel apiErrorModel;
 

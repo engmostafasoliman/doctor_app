@@ -7,7 +7,7 @@ on:
 
 jobs:
   distribute_to_firebase:
-    runs-on: ubuntu-latest   
+    runs-on: ubuntu-latest
 
     steps:
     - name: Checkout my repo code.
@@ -34,7 +34,7 @@ jobs:
     - name: Add Linux platform to Bundler (حل لمشكلة x86_64-linux)
       run: bundle lock --add-platform x86_64-linux
       working-directory: android
-      
+
 
     - name: Build and Distribute App
       env:
