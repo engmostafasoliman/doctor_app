@@ -1,3 +1,4 @@
+import 'package:adaptive_dialog/adaptive_dialog.dart';
 import 'package:doctor/core/helpers/extentions.dart';
 import 'package:doctor/core/theming/style.dart';
 import 'package:doctor/core/widgets/app_text_button.dart';
@@ -23,7 +24,10 @@ class LoginCubitListener extends StatelessWidget {
       listener: (context, state) {
         state.whenOrNull(
           errorlogin: (message) => showErrorDialog(context),
-          successlogin: (data) => context.pushNamed(Routes.home),
+          successlogin: (data) {
+            context.pop();
+            context.pushNamed(Routes.home);
+          },
           loadinglogin: () => showDialog(
             context: context,
             builder: (_) => Center(
@@ -45,4 +49,14 @@ class LoginCubitListener extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<void> showErrorDialog(BuildContext context) async {
+  context.pop();
+  await showOkAlertDialog(
+    context: context,
+    title: 'Password Or Email Incorrect',
+    message: 'Your email or password is incorrect. Please try again.',
+    okLabel: 'OK',
+  );
 }

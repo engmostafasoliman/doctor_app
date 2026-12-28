@@ -1,7 +1,7 @@
 import 'package:doctor/core/helpers/spacing.dart';
-import 'package:doctor/core/widgets/app_text_button.dart';
 import 'package:doctor/features/login/ui/widget/already_have_account_text.dart';
 import 'package:doctor/features/login/ui/widget/email_and_password.dart';
+import 'package:doctor/features/login/ui/widget/login_cubit_listener.dart';
 import 'package:doctor/features/login/ui/widget/terms_and_conditions_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -57,11 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       verticalSpace(40),
-                      AppTextButton(
-                        text: "Login",
-                        textStyle: TextStyles.font16WhiteSemiBold,
-                        onPressed: () {},
-                      ),
+                      const LoginCubitListener(),
                       verticalSpace(24),
                       TermsAndConditionsText(),
                       verticalSpace(60),
