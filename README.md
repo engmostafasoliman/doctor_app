@@ -1,16 +1,3 @@
-# doctor
+🎨 System Design
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+<img width="1024" height="1457" alt="ChatGPT Image Dec 24, 2025, 11_19_17 AM" src="https://github.com/user-attachments/assets/6224b731-c2fe-44bd-901c-b4bce5a8064a" />

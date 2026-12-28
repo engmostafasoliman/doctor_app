@@ -1,4 +1,7 @@
+import 'package:doctor/core/helpers/constants.dart';
+import 'package:doctor/core/helpers/shared_pref_helper.dart';
 import 'package:doctor/core/networking/api_result.dart';
+import 'package:doctor/core/networking/dio_factory.dart';
 import 'package:doctor/features/login/data/models/login_request_body.dart';
 import 'package:doctor/features/login/data/repo/login_repo.dart';
 import 'package:doctor/features/login/logic/cubit/login_state.dart';
@@ -12,12 +15,29 @@ class LoginCubit extends Cubit<LoginState> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-  Future<void> login(LoginRequestBody loginRequestBody) async {
-    emit(LoginState.loading());
-    final result = await _loginRepo.login(loginRequestBody);
-    result.when(
-      success: (data) => emit(LoginState.success(data)),
-      failure: (error) => emit(LoginState.error(error.apiErrorModel.message)),
+  Future<void> login() async {
+    emit(LoginState.loadinglogin());
+    final result = await _loginRepo.login(
+      LoginRequestBody(
+        email: emailController.text,
+        password: passwordController.text,
+      ),
     );
+    result.when(
+      success: (loginResponse) async {
+        await saveToken(loginResponse.userData?.token ?? '');
+        emit(LoginState.successlogin(loginResponse.userData?.token ?? ''));
+      },
+      failure: (apiErrorModel) => emit(LoginState.errorlogin(apiErrorModel)),
+    );
+  }
+
+  Future<void> saveToken(String token) async {
+    debugPrint('Saving token: $token');
+    await SharedPrefHelper.setSecuredString(
+      SharedPrefConstants.userToken,
+      token,
+    );
+    DioFactory.setTokenIntoHeaderAfterLogen(token);
   }
 }
